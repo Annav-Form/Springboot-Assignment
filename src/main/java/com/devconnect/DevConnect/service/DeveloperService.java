@@ -22,7 +22,7 @@ public interface DeveloperService {
 
     public DeveloperResponseDTO getDeveloperByID(Long developerId);
 
-    public List<Developer> getDevelopersBySkill(
+    public PageResponseDTO<DeveloperResponseDTO> getDevelopersBySkill(
             String skill,
             int page,
             int size,

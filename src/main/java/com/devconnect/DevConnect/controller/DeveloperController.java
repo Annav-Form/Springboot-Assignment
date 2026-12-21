@@ -61,10 +61,6 @@ public class DeveloperController {
         PageResponseDTO<DeveloperResponseDTO> developerWithSkills = developerService.getDevelopersBySkill(
                 skill, page, size, sort, order);
 
-        if(developerWithSkills == null || developerWithSkills.isEmpty()) {
-            return ResponseEntity.noContent().build();
-        }
-
         return ResponseEntity.ok(developerWithSkills);
     }
 

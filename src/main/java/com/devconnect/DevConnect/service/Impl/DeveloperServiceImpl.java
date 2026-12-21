@@ -14,6 +14,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
+import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
 import java.util.ArrayList;
@@ -100,7 +101,7 @@ public class DeveloperServiceImpl implements DeveloperService {
     }
 
     @Override
-    public List<Developer> getDevelopersBySkill(
+    public PageResponseDTO<DeveloperResponseDTO> getDevelopersBySkill(
             String skill,
             int page,
             int size,
@@ -125,6 +126,12 @@ public class DeveloperServiceImpl implements DeveloperService {
 
         Page<Developer> developerPage = developerRepository.findDevelopersBySkill(
                 skill, pageable);
+        Page<DeveloperResponseDTO> responsePage = developerPage.map(DeveloperResponseDTO::from);
+
+        PageResponseDTO<DeveloperResponseDTO> responsePageDTO =
+                PageResponseDTO.of(responsePage);
+
+        return responsePageDTO;
     }
 
     @Override

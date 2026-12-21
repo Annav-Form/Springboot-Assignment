@@ -71,11 +71,11 @@ public interface DeveloperRepository extends JpaRepository<Developer, Long> {
      *   - Joins on the skills collection
      *   - Filters where skill name matches (case insensitive)
      */
-    @Query("SELECT DISTINCT d FROM Developer d JOIN d.skills s" +
+    @Query("SELECT DISTINCT d FROM Developer d JOIN FETCH d.skills s" +
             " WHERE LOWER(s) = LOWER(:skillName)")
     List<Developer> findDevelopersBySkill(@Param("skillName") String skill);
 
-    @Query("SELECT DISTINCT d FROM Developer d JOIN d.skills s" +
+    @Query(value = "SELECT DISTINCT d FROM Developer d JOIN FETCH d.skills s" +
             " WHERE LOWER(s) = LOWER(:skillName)")
     Page<Developer> findDevelopersBySkill(@Param("skillName") String skill, Pageable pageable);
 
