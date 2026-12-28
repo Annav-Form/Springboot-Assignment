@@ -97,10 +97,16 @@ Both **Developer** and **Project** modules are implemented end to end using requ
 Import [`postman/DevConnect_Lab01_GroupB.postman_collection.json`](postman/DevConnect_Lab01_GroupB.postman_collection.json) into Postman to test all endpoints, conflict cases, unknown IDs, skill searches, and developer-project lookups.
 
 ## Verification Status & Incomplete Work
-- **Verified in this workspace:**
+- **Verified against live PostgreSQL 16 (`devconnectb`):**
   - Clean Maven compile (`test-compile`) across all 39 main sources and 3 test classes (Java 17).
-  - Unit tests passed: **16/16** (`DeveloperServiceImplTest`: 9, `ProjectServiceImplTest`: 7) covering DTO mapping, password hashing, skill resolution, PUT vs PATCH semantics, duplicate conflict checks, missing resource errors, blank skill checks, and member reconciliation.
-  - Postman collection JSON validated cleanly.
-- **Still to verify locally before submission:**
-  - PostgreSQL is not installed in this environment, so live application startup, schema migration, JPQL execution against PostgreSQL, persistence across restarts, and Postman collection requests must be executed locally once PostgreSQL is running with `DB_PASSWORD` set.
-- Authentication (`AuthController`, `User`) and pagination enhancements beyond existing `PageResponseDTO` are out of scope for Lab 01 as noted in the handbook.
+  - Unit tests passed: **16/16** (`DeveloperServiceImplTest`: 9, `ProjectServiceImplTest`: 7).
+  - Application started cleanly against PostgreSQL 16 (`DevConnectApplication` on port `8080`) and created all tables via Hibernate.
+  - Seeded skills with `docs/seed-skills.sql` and verified all Developer and Project endpoints end to end:
+    - Create (`201`), list (`200`), get by ID (`200`), unknown ID (`404`), full update (`PUT`, preserving `createdAt`, `password`, and retained member `joinedAt`), partial update (`PATCH`, preserving omitted and explicit `null` fields).
+    - Matching/nonmatching skill searches (case-insensitive, empty page on nonmatch, `400` on blank skill), projects by developer ID via both `/api/v1/developers/{id}/projects` and `/api/v1/projects/developer/{developerId}`.
+    - Conflict and validation checks: duplicate developer email (`409`), duplicate project title/owner (`409`), duplicate member IDs (`409`), invalid enum value (`400`).
+    - Confirmed response DTOs contain no `password` field and no recursive entity graphs.
+    - Confirmed `DISTINCT` returns no duplicate projects even when the owner is also added as a project member.
+    - Confirmed changes persisted in PostgreSQL and survived a full application restart.
+  - Postman collection JSON validated cleanly (`postman/DevConnect_Lab01_GroupB.postman_collection.json`).
+- **Out of scope for Lab 01:** Authentication (`AuthController`, `User`) and pagination enhancements beyond existing `PageResponseDTO`, as noted in the handbook.
