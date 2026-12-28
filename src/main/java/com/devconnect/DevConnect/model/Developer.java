@@ -56,7 +56,7 @@ public class Developer {
             joinColumns = @JoinColumn(name = "developer_id"), //FK pointing to this(Developer) entity
             inverseJoinColumns = @JoinColumn(name = "skill_id")
      )
-    private List<Skill> skills;
+    private List<Skill> skills = new ArrayList<>();
 
     @Column(name = "linkedin_url",
             unique = true)
@@ -140,6 +140,14 @@ public class Developer {
         this.email = email;
     }
 
+    public String getPassword() {
+        return password;
+    }
+
+    public void setPassword(String password) {
+        this.password = password;
+    }
+
     public String getBio() {
         return bio;
     }
@@ -152,29 +160,35 @@ public class Developer {
         return skills;
     }
 
-    // Is this method safe?
     public void setSkills(List<Skill> skills) {
         if (this.skills == null) {
             this.skills = new ArrayList<>();
+        } else {
+            this.skills.clear();
         }
 
-        this.skills.addAll(skills);
-
+        if (skills != null) {
+            this.skills.addAll(skills);
+        }
     }
 
     public void addSkill(Skill skill) {
-        if (skills == null) {
-            skills = new ArrayList<>();
+        if (this.skills == null) {
+            this.skills = new ArrayList<>();
         }
-        this.skills.add(skill);
+        if (skill != null) {
+            this.skills.add(skill);
+        }
     }
 
     public void addSkills(List<Skill> skills) {
         if (skills == null) {
-            this.skills = skills;
-        } else {
-            this.skills.addAll(skills);
+            return;
         }
+        if (this.skills == null) {
+            this.skills = new ArrayList<>();
+        }
+        this.skills.addAll(skills);
     }
 
     public String getLinkedInURL() {

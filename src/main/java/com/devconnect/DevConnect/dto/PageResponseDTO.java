@@ -65,6 +65,14 @@ public class PageResponseDTO<T> {
         this.totalElements = totalElements;
     }
 
+    public long getTotalPages() {
+        return totalPages;
+    }
+
+    public void setTotalPages(long totalPages) {
+        this.totalPages = totalPages;
+    }
+
     public boolean isFirst() {
         return first;
     }

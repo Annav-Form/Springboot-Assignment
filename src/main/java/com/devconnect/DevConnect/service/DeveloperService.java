@@ -3,36 +3,36 @@ package com.devconnect.DevConnect.service;
 import com.devconnect.DevConnect.dto.PageResponseDTO;
 import com.devconnect.DevConnect.dto.developer.CreateDeveloperRequestDTO;
 import com.devconnect.DevConnect.dto.developer.DeveloperResponseDTO;
-import com.devconnect.DevConnect.model.Developer;
+import com.devconnect.DevConnect.dto.developer.PatchDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.developer.UpdateDeveloperRequestDTO;
+import com.devconnect.DevConnect.dto.project.ProjectResponseDTO;
 
 import java.util.List;
-import java.util.Map;
 
 public interface DeveloperService {
 
-    /*
-    Returns all the developers present in the Developer Store
-     */
-    public PageResponseDTO<DeveloperResponseDTO> getAllDevelopers(
+    PageResponseDTO<DeveloperResponseDTO> getAllDevelopers(
             int page,
             int size,
             String sort,
             String order
     );
 
-    public DeveloperResponseDTO getDeveloperByID(Long developerId);
+    DeveloperResponseDTO getDeveloperByID(Long developerId);
 
-    public PageResponseDTO<DeveloperResponseDTO> getDevelopersBySkill(
+    PageResponseDTO<DeveloperResponseDTO> getDevelopersBySkill(
             String skill,
             int page,
             int size,
             String sort,
-            String order);
+            String order
+    );
 
-    public DeveloperResponseDTO addDeveloper(CreateDeveloperRequestDTO requestDTO);
+    List<ProjectResponseDTO> getProjectsByDeveloperId(Long developerId);
 
-    public Developer replaceDeveloper(Long developerId, Developer newDeveloper);
+    DeveloperResponseDTO addDeveloper(CreateDeveloperRequestDTO requestDTO);
 
-    public Developer updateDeveloper(Long developerId, Map<String, Object> updatedValues);
+    DeveloperResponseDTO replaceDeveloper(Long developerId, UpdateDeveloperRequestDTO requestDTO);
 
+    DeveloperResponseDTO updateDeveloper(Long developerId, PatchDeveloperRequestDTO requestDTO);
 }
